@@ -1,0 +1,24 @@
+name: SDLC Workflow
+on:
+  push:
+    branches: [main]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Plan stage"
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Build stage"
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Test stage"
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploy stage"
